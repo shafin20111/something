@@ -1,0 +1,6 @@
+{
+  "name": "Solace — Emotional Well-Being & Recovery",
+  "description": "A calm daily companion for mood tracking, depression recovery check-ins, CBT thought journaling, and panic-attack breathing exercises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,357 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preferences and wellness profile settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Preferred greeting name."
+        },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["daylight", "dusk"],
+          "description": "Preferred calm color theme."
+        },
+        "focusAreas": {
+          "type": "array",
+          "description": "Up to 6 selected recovery focus areas."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "displayName", "preferredTheme", "focusAreas", "createdAt", "updatedAt"]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "Daily mood, energy, sleep, triggers, and restorative activity record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "moodScore": {
+          "type": "integer",
+          "description": "Mood rating from 1 (Very Low) to 5 (Steady/Bright)."
+        },
+        "moodLabel": {
+          "type": "string",
+          "enum": ["Heavy", "Low", "Anxious", "Steady", "Calm", "Hopeful", "Content", "Overwhelmed"]
+        },
+        "energyLevel": {
+          "type": "integer",
+          "description": "Energy rating from 1 to 5."
+        },
+        "anxietyLevel": {
+          "type": "integer",
+          "description": "Anxiety rating from 0 to 10."
+        },
+        "sleepHours": {
+          "type": "number",
+          "description": "Hours of sleep from 0 to 24."
+        },
+        "triggers": {
+          "type": "array",
+          "description": "Up to 8 emotional triggers."
+        },
+        "activities": {
+          "type": "array",
+          "description": "Up to 8 supportive recovery actions."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "moodScore",
+        "moodLabel",
+        "energyLevel",
+        "anxietyLevel",
+        "sleepHours",
+        "triggers",
+        "activities",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyCheckIn": {
+      "title": "DailyCheckIn",
+      "description": "Time-of-day emotional check-in with behavioral activation micro-step.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "timeOfDay": {
+          "type": "string",
+          "enum": ["morning", "midday", "evening"]
+        },
+        "feelingWord": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "anxietyLevel": {
+          "type": "integer"
+        },
+        "smallWin": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "intention": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "microAction": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "microActionDone": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "timeOfDay",
+        "feelingWord",
+        "anxietyLevel",
+        "smallWin",
+        "intention",
+        "microAction",
+        "microActionDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Therapeutic journal entry supporting free reflection, CBT thought records, gratitude, and self-compassion.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["freewrite", "cbt_reframe", "gratitude", "compassion"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "promptUsed": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "cognitiveDistortion": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reframedThought": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "moodBefore": {
+          "type": "integer"
+        },
+        "moodAfter": {
+          "type": "integer"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "entryType",
+        "title",
+        "promptUsed",
+        "content",
+        "cognitiveDistortion",
+        "reframedThought",
+        "moodBefore",
+        "moodAfter",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BreathingSession": {
+      "title": "BreathingSession",
+      "description": "Completed panic relief breathing or sensory grounding session log.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "technique": {
+          "type": "string",
+          "enum": ["physiological_sigh", "4-7-8", "box", "paced_5-5", "grounding_54321"]
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "calmBefore": {
+          "type": "integer"
+        },
+        "calmAfter": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "technique", "durationSeconds", "calmBefore", "calmAfter", "createdAt"]
+    },
+    "SafetyPlan": {
+      "title": "SafetyPlan",
+      "description": "Personal crisis and recovery safety plan containing warning signs, coping tools, and support contacts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "warningSigns": {
+          "type": "array"
+        },
+        "copingStrategies": {
+          "type": "array"
+        },
+        "groundingReminders": {
+          "type": "array"
+        },
+        "reasonsToKeepGoing": {
+          "type": "array"
+        },
+        "trustedContacts": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "warningSigns",
+        "copingStrategies",
+        "groundingReminders",
+        "reasonsToKeepGoing",
+        "trustedContacts",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user preferences and focus settings."
+    },
+    "/moodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MoodLog" },
+      "description": "User-scoped daily mood, sleep, energy, and trigger logs."
+    },
+    "/checkIns/{checkInId}": {
+      "schema": { "$ref": "#/entities/DailyCheckIn" },
+      "description": "User-scoped morning, midday, and evening emotional check-ins."
+    },
+    "/journalEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User-scoped therapeutic journal and CBT thought records."
+    },
+    "/breathingSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/BreathingSession" },
+      "description": "User-scoped panic relief breathing and grounding session history."
+    },
+    "/safetyPlans/{userId}": {
+      "schema": { "$ref": "#/entities/SafetyPlan" },
+      "description": "Owner-only personal crisis safety and recovery plan."
+    }
+  }
+}
